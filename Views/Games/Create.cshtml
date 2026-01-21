@@ -1,0 +1,50 @@
+@model WypozyczalniaGier.Data.Game
+
+@{
+    ViewData["Title"] = "Dodaj Grę";
+}
+
+<h1>Dodaj nową grę do katalogu</h1>
+
+<div class="row">
+    <div class="col-md-4">
+        <form asp-action="Create">
+            @* Walidacja zbiorcza *@
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+            <div class="form-group">
+                <label class="control-label">Tytuł gry</label>
+                <input asp-for="Title" class="form-control" />
+                @* Walidacja pola Tytuł *@
+                <span asp-validation-for="Title" class="text-danger"></span>
+            </div>
+            <div class="form-group mt-2">
+                <label class="control-label">Gatunek</label>
+                    <select asp-for="GenreId" class="form-control">
+                    <option value="">-- Wybierz gatunek --</option>
+                    <option value="1">Strategiczne</option>
+                    <option value="2">Przygodowe</option>
+                    <option value="3">Imprezowe</option>
+                    </select>
+                    <span asp-validation-for="GenreId" class="text-danger"></span>
+            </div>
+
+            <div class="form-group mt-2">
+                <label class="control-label">Maksymalna liczba graczy</label>
+                <input asp-for="MaxPlayers" class="form-control" />
+                @* Walidacja pola Liczba graczy *@
+                <span asp-validation-for="MaxPlayers" class="text-danger"></span>
+            </div>
+
+            <div class="form-group mt-3">
+                <input type="submit" value="Zapisz w bazie" class="btn btn-primary" />
+                <a asp-action="Index" class="btn btn-secondary">Powrót do listy</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    @* Skrypty potrzebne do walidacji po stronie klienta *@
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

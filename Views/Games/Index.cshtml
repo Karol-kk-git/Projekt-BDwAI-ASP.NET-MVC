@@ -1,0 +1,54 @@
+@model IEnumerable<WypozyczalniaGier.Data.Game>
+<h1>Lista Gier Planszowych</h1>
+<p><a asp-action="Create" class="btn btn-primary">Dodaj nową grę</a></p>
+<table class="table">
+    <thead>
+        <tr>
+            <th>Tytuł</th>
+            <th>Max Graczy</th>
+            <th>Gatunek</th>
+        </tr>
+    </thead>
+<tbody>
+@foreach (var item in Model) {
+    <tr>
+        <td>@item.Title</td>
+        <td>@item.MaxPlayers</td>
+        <td>@(item.Genre?.Name ?? "Brak")</td>
+        <td>
+            @{
+                // Pobieramy ID z ViewBag, które ustawiliśmy w kontrolerze
+                string currentUserId = ViewBag.CurrentUserId;
+                var rental = item.Rentals?.LastOrDefault(r => r.UserId == currentUserId);
+            }
+
+            @* 1. Zawsze pokazuj formularz wypożyczania *@
+            <form asp-action="Rent" method="post" style="display:inline;">
+                <input type="hidden" name="id" value="@item.Id" />
+                <input type="number" name="durationDays" value="1" min="1" max="30" style="width: 50px;" />
+                <button type="submit" class="btn btn-sm btn-primary">Wypożycz</button>
+            </form>
+
+            @* 2. DODATKOWO pokazuj napis, jeśli gra jest już na liście wypożyczeń *@
+            @if (rental != null)
+            {
+                <div class="mt-1">
+                    <span class="badge bg-success" style="padding: 5px 10px;">
+                        Aktualnie wypożyczono na: @rental.DurationDays dni
+                    </span>
+                </div>
+            }
+
+            @* 3. Opcje Admina *@
+            @if (User.IsInRole("Admin"))
+            {
+                <div class="mt-2 border-top pt-1">
+                    <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-sm btn-outline-warning">Edytuj</a>
+                    <a asp-action="Delete" asp-route-id="@item.Id" class="btn btn-sm btn-outline-danger">Usuń</a>
+                </div>
+            }
+        </td>
+
+    </tr>
+}
+</tbody>

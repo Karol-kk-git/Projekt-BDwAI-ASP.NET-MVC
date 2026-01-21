@@ -15,7 +15,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("WypozyczalniaGier")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+e8c187cc16bc92d1a1af5c631151b4cd4e6e3207")]
 [assembly: System.Reflection.AssemblyProductAttribute("WypozyczalniaGier")]
 [assembly: System.Reflection.AssemblyTitleAttribute("WypozyczalniaGier")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
